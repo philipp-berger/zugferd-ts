@@ -1,0 +1,50 @@
+ZUGFeRD-ts
+Copyright 2026 Philipp Berger
+
+Licensed under the Apache License, Version 2.0.
+
+This product includes PDF/A validation rule data adapted from the
+veraPDF validation profiles (https://github.com/veraPDF/veraPDF-validation-profiles),
+Copyright the veraPDF Consortium, licensed under CC-BY-4.0
+(https://creativecommons.org/licenses/by/4.0/). The rule data has been
+transformed from veraPDF's XML profile format into a JavaScript rule set.
+
+The PDF/A-3b embedding recipe (src/pdf/embedder.ts) was derived from
+node-zugferd (https://github.com/jslno/node-zugferd), Copyright jslno,
+licensed under the MIT License.
+
+This product bundles pdf-lib (https://github.com/Hopding/pdf-lib),
+Copyright (c) 2019 Andrew Dillon, licensed under the MIT License. pdf-lib is
+compiled into the published dist/ bundle and used for PDF/A-3b manipulation.
+
+The sRGB2014 ICC colour profile bundled in src/pdf/icc-profile.ts is:
+Copyright (C) International Color Consortium, 2015.
+IEC 61966-2-1 Default RGB Colour Space — sRGB2014.
+Source: https://www.color.org/srgbprofiles.xalter
+Redistributable for ICC-standard colour management use per the ICC profile
+licence (royalty-free, no fee).
+
+The KoSIT XRechnung BR-DE Schematron (CII) vendored under scripts/ci-assets/
+(XRechnung-CII-validation.sch and its compiled Saxon stylesheet
+XRechnung-CII-validation.sef.json, "Schematron Version 2.5.0 - XRechnung 3.0.2
+compatible - CII") originates from the KoSIT XRechnung Schematron project
+(https://github.com/itplr-kosit/xrechnung-schematron),
+Copyright Koordinierungsstelle für IT-Standards (KoSIT), licensed under the
+Apache License, Version 2.0. It is used only by the dev/CI-only script
+scripts/validate-xrechnung-ci.mjs and is NOT part of the published package.
+The Saxon-JS engine used to run it (saxon-js) is a devDependency only and is
+proprietary (Saxonica); it is not bundled or redistributed with this library.
+
+This product bundles the EN16931 CII Schematron (preprocessed) and references
+the KoSIT XRechnung Schematron, from the German KoSIT validator artefacts
+(https://github.com/itplr-kosit), licensed under the EUPL-1.2. The compiled
+Saxon SEF under scripts/ci-assets/ is dev/CI-only and is NOT part of the
+published package.
+
+This product bundles the Factur-X 1.08 CII XSD schema set (FNFE-MPE / FeRD)
+and the OASIS Universal Business Language (UBL) 2.1 XSD schema set
+(https://docs.oasis-open.org/ubl/os-UBL-2.1/), used under their respective
+distribution terms for validation purposes.
+
+XSD validation uses xmllint-wasm (libxml2 compiled to WebAssembly, MIT).
+EN16931 Schematron validation uses node-schematron (MIT).

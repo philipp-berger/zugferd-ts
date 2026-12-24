@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Rule data reproduced and adapted from the veraPDF validation profiles
+  (https://github.com/veraPDF/veraPDF-validation-profiles), integration branch.
+  Copyright the veraPDF Consortium, licensed under CC-BY-4.0
+  (https://creativecommons.org/licenses/by/4.0/).
+
+  Each rule cites its ISO 19005 clause + testNumber; test expressions are
+  reproduced for the subset checkable via the pdf-lib object model.
+
+  Subset: PDF/A-3b specific rules relevant to ZUGFeRD invoice validation
+  (PDF/A identification part/conformance + embedded-file associated-file rules).
+-->
+<profile xmlns="http://www.verapdf.org/ValidationProfile" flavour="PDFA_3_B">
+  <details creator="veraPDF Consortium">
+    <name>PDF/A-3B subset (ZUGFeRD-relevant identification + embedded-file rules)</name>
+    <description>PDF/A-3b specific identification and associated-file rules.</description>
+  </details>
+  <hash></hash>
+  <rules>
+    <rule object="PDFAIdentification">
+      <id specification="ISO_19005_3" clause="6.6.4" testNumber="2"/>
+      <description>The value of pdfaid:part shall be 3.</description>
+      <test>part == 3</test>
+      <error>
+        <message>The value of pdfaid:part is %1, but shall be 3.</message>
+        <arguments>
+          <argument>part</argument>
+        </arguments>
+      </error>
+    </rule>
+    <rule object="PDFAIdentification">
+      <id specification="ISO_19005_3" clause="6.6.4" testNumber="3"/>
+      <description>The value of pdfaid:conformance shall be A, B or U.</description>
+      <test>conformance == "B" || conformance == "U" || conformance == "A"</test>
+      <error>
+        <message>The value of pdfaid:conformance is %1, but shall be A, B or U.</message>
+        <arguments>
+          <argument>conformance</argument>
+        </arguments>
+      </error>
+    </rule>
+    <rule object="EmbeddedFile">
+      <id specification="ISO_19005_3" clause="6.8" testNumber="1"/>
+      <description>The embedded file stream dictionary shall contain a Subtype key whose value is a valid MIME media type.</description>
+      <test>Subtype != null &amp;&amp; /^[-\w+.]+\/[-\w+.]+$/.test(Subtype)</test>
+      <error>
+        <message>The embedded file stream dictionary does not contain a valid Subtype (MIME type): %1.</message>
+        <arguments>
+          <argument>Subtype</argument>
+        </arguments>
+      </error>
+    </rule>
+    <rule object="CosFileSpecification">
+      <id specification="ISO_19005_3" clause="6.8" testNumber="3"/>
+      <description>The file specification dictionary for an embedded file shall contain the AFRelationship key.</description>
+      <test>AFRelationship != null</test>
+      <error>
+        <message>The file specification dictionary for an embedded file does not contain the AFRelationship key.</message>
+        <arguments/>
+      </error>
+    </rule>
+    <rule object="CosFileSpecification">
+      <id specification="ISO_19005_3" clause="6.8" testNumber="4"/>
+      <description>The file specification dictionary for an embedded file shall be referenced from an AF array (be an associated file).</description>
+      <test>isAssociatedFile == true</test>
+      <error>
+        <message>The file specification dictionary for an embedded file is not referenced from an AF array.</message>
+        <arguments/>
+      </error>
+    </rule>
+  </rules>
+  <variables/>
+</profile>

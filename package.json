@@ -1,0 +1,73 @@
+{
+  "name": "@nexenio/zugferd-ts",
+  "version": "0.1.2",
+  "description": "Pure-TypeScript ZUGFeRD 2.x / Factur-X + XRechnung e-invoice library — generate, embed (PDF/A-3b), parse, and validate (XSD + EN16931 Schematron) with zero native/JVM/subprocess dependencies",
+  "license": "Apache-2.0",
+  "author": "Philipp Berger",
+  "type": "module",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "schemas"
+  ],
+  "keywords": [
+    "zugferd",
+    "factur-x",
+    "xrechnung",
+    "e-invoice",
+    "erechnung",
+    "en16931",
+    "pdf-a3b",
+    "cii",
+    "ubl",
+    "datev"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "scripts": {
+    "build": "tsup",
+    "build:rules": "tsx scripts/compile-verapdf-rules.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests --ext .ts",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "decimal.js": "^10.4.3",
+    "fast-xml-parser": "^5.8.0",
+    "fontoxpath": "^3.34.0",
+    "node-schematron": "^2.1.0",
+    "xmlbuilder2": "^3.1.1",
+    "xmllint-wasm": "^5.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8",
+    "pdf-lib": "file:./pdf-lib-1.17.1.tgz",
+    "prettier": "^3",
+    "saxon-js": "^2.7.0",
+    "tsup": "^8.0",
+    "typescript": "^5.4",
+    "vitest": "^1.6",
+    "xslt3": "^2.7.0"
+  }
+}

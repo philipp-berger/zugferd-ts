@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Rule data reproduced and adapted from the veraPDF validation profiles
+  (https://github.com/veraPDF/veraPDF-validation-profiles), integration branch.
+  Copyright the veraPDF Consortium, licensed under CC-BY-4.0
+  (https://creativecommons.org/licenses/by/4.0/).
+
+  Each rule cites its ISO 19005 clause + testNumber. Most test expressions are
+  reproduced as-is; a few (e.g. the OutputIntent ICC check 6.2.2:1 and the
+  action-type lists) are simplified to the subset checkable via the pdf-lib
+  object model without font-program / colour-space / content-stream parsing.
+
+  Subset: PDF/A-1b container rules inherited by PDF/A-3b that are relevant to
+  ZUGFeRD invoice validation.
+-->
+<profile xmlns="http://www.verapdf.org/ValidationProfile" flavour="PDFA_1_B">
+  <details creator="veraPDF Consortium">
+    <name>PDF/A-1B subset (ZUGFeRD-relevant container rules)</name>
+    <description>Container-level rules inherited by PDF/A-3b.</description>
+  </details>
+  <hash></hash>
+  <rules>
+    <rule object="CosDocument">
+      <id specification="ISO_19005_1" clause="6.1.3" testNumber="1"/>
+      <description>The file trailer dictionary shall contain the ID keyword.</description>
+      <test>(isLinearized==true)?(firstPageID!=null):(lastID!=null)</test>
+      <error>
+        <message>The file trailer dictionary does not contain an ID keyword.</message>
+        <arguments/>
+      </error>
+    </rule>
+    <rule object="CosTrailer">
+      <id specification="ISO_19005_1" clause="6.1.3" testNumber="2"/>
+      <description>The file trailer dictionary shall not contain the Encrypt keyword.</description>
+      <test>isEncrypted != true</test>
+      <error>
+        <message>The file trailer dictionary contains the Encrypt keyword.</message>
+        <arguments/>
+      </error>
+    </rule>
+    <rule object="PDAction">
+      <id specification="ISO_19005_1" clause="6.6.1" testNumber="1"/>
+      <description>The document shall not contain any Action types other than GoTo, GoToR, Thread, URI, Named, SubmitForm, Hide, NamedActions, SetOCGState, Rendition, Trans or GoTo3DView.</description>
+      <test>S == "GoTo" || S == "GoToR" || S == "Thread" || S == "URI" || S == "Named" || S == "SubmitForm" || S == "Hide" || S == "SetOCGState" || S == "Rendition" || S == "Trans" || S == "GoTo3DView"</test>
+      <error>
+        <message>A forbidden action type %1 is present in the document.</message>
+        <arguments>
+          <argument>S</argument>
+        </arguments>
+      </error>
+    </rule>
+    <rule object="PDNamedAction">
+      <id specification="ISO_19005_1" clause="6.6.1" testNumber="2"/>
+      <description>Named actions shall be restricted to NextPage, PrevPage, FirstPage and LastPage.</description>
+      <test>N == "NextPage" || N == "PrevPage" || N == "FirstPage" || N == "LastPage"</test>
+      <error>
+        <message>A forbidden named action %1 is present in the document.</message>
+        <arguments>
+          <argument>N</argument>
+        </arguments>
+      </error>
+    </rule>
+    <rule object="PDDocument">
+      <id specification="ISO_19005_1" clause="6.6.2" testNumber="3"/>
+      <description>The document catalog dictionary shall not include an AA entry.</description>
+      <test>containsAA == false</test>
+      <error>
+        <message>The document catalog dictionary includes an AA entry.</message>
+        <arguments/>
+      </error>
+    </rule>
+    <rule object="PDDocument">
+      <id specification="ISO_19005_1" clause="6.7.2" testNumber="1"/>
+      <description>The document catalog dictionary shall contain a Metadata key whose value is a metadata stream.</description>
+      <test>containsMetadata == true</test>
+      <error>
+        <message>The document catalog dictionary does not contain a Metadata key.</message>
+        <arguments/>
+      </error>
+    </rule>
+    <rule object="PDMetadata">
+      <id specification="ISO_19005_1" clause="6.7.2" testNumber="2"/>
+      <description>The document catalog metadata stream shall not contain a Filter key.</description>
+      <test>isCatalogMetadata==false || Filter==null</test>
+      <error>
+        <message>The document catalog metadata stream contains a Filter key.</message>
+        <arguments/>
+      </error>
+    </rule>
+    <rule object="XMPPackage">
+      <id specification="ISO_19005_1" clause="6.7.5" testNumber="1"/>
+      <description>The bytes attribute shall not be used in the header of an XMP packet.</description>
+      <test>bytes == null</test>
+      <error>
+        <message>The bytes attribute is used in the header of an XMP packet.</message>
+        <arguments/>
+      </error>
+    </rule>
+    <rule object="XMPPackage">
+      <id specification="ISO_19005_1" clause="6.7.5" testNumber="2"/>
+      <description>The encoding attribute shall not be used in the header of an XMP packet.</description>
+      <test>encoding == null</test>
+      <error>
+        <message>The encoding attribute is used in the header of an XMP packet.</message>
+        <arguments/>
+      </error>
+    </rule>
+    <rule object="MainXMPPackage">
+      <id specification="ISO_19005_1" clause="6.7.11" testNumber="1"/>
+      <description>The document metadata stream shall contain a PDF/A identification schema.</description>
+      <test>containsPDFAIdentification == true</test>
+      <error>
+        <message>The document metadata stream does not contain a PDF/A identification schema.</message>
+        <arguments/>
+      </error>
+    </rule>
+    <rule object="MainXMPPackage">
+      <id specification="ISO_19005_1" clause="6.7.11" testNumber="4"/>
+      <description>The pdfaid:part property shall be declared with a valid namespace prefix.</description>
+      <test>partPrefix != null</test>
+      <error>
+        <message>The pdfaid:part property is not declared with a valid namespace prefix.</message>
+        <arguments/>
+      </error>
+    </rule>
+    <rule object="MainXMPPackage">
+      <id specification="ISO_19005_1" clause="6.7.11" testNumber="5"/>
+      <description>The pdfaid:conformance property shall be declared with a valid namespace prefix.</description>
+      <test>conformancePrefix != null</test>
+      <error>
+        <message>The pdfaid:conformance property is not declared with a valid namespace prefix.</message>
+        <arguments/>
+      </error>
+    </rule>
+    <rule object="MainXMPPackage">
+      <id specification="ISO_19005_1" clause="6.7.11" testNumber="6"/>
+      <description>The pdfaid amendment property shall be declared with a valid namespace prefix when present.</description>
+      <test>amdPrefix != null</test>
+      <error>
+        <message>The pdfaid amendment property is not declared with a valid namespace prefix.</message>
+        <arguments/>
+      </error>
+    </rule>
+    <rule object="ExtensionSchemaObject">
+      <id specification="ISO_19005_1" clause="6.7.8" testNumber="1"/>
+      <description>The PDF/A extension schema shall not contain undefined fields.</description>
+      <test>containsUndefinedFields == false</test>
+      <error>
+        <message>The PDF/A extension schema contains undefined fields.</message>
+        <arguments/>
+      </error>
+    </rule>
+    <rule object="ICCOutputProfile">
+      <id specification="ISO_19005_1" clause="6.2.2" testNumber="1"/>
+      <description>The destination output ICC profile of the PDF/A OutputIntent shall be a valid printer or monitor profile.</description>
+      <test>(deviceClass=="prtr"||deviceClass=="mntr") &amp;&amp; version != null</test>
+      <error>
+        <message>The PDF/A OutputIntent destination output ICC profile is not a valid printer or monitor profile.</message>
+        <arguments/>
+      </error>
+    </rule>
+    <rule object="PDFont">
+      <id specification="ISO_19005_1" clause="6.3.4" testNumber="1"/>
+      <description>For every font used in the document the font program shall be embedded.</description>
+      <test>Subtype == "Type3" || Subtype == "Type0" || renderingMode == 3 || containsFontFile == true</test>
+      <error>
+        <message>The font program is not embedded for font %1.</message>
+        <arguments>
+          <argument>Subtype</argument>
+        </arguments>
+      </error>
+    </rule>
+  </rules>
+  <variables/>
+</profile>

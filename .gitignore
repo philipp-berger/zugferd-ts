@@ -1,0 +1,19 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+
+# Agent / tooling state (not part of the library)
+.omc/
+.planning/
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+.codex/
+.cursor/
+.serena/
+.tools/
+temp/
+coverage/
+*.log
